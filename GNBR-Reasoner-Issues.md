@@ -17,4 +17,4 @@ And the output node schema is:
     id: String,
     name: String
 ```
-* The response from the GNBR reasoner returns fewer edges than the request.
+* The response from the GNBR reasoner returns fewer edges than the request. The quantity of nodes remains the same.
