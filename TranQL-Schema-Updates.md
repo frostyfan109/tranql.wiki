@@ -11,6 +11,7 @@ The RTX reasoner seems to have some quirky behavior when handling curies.
 
 For ChemBL curies, it only accepts the syntax "CHEMBL.COMPOUND:CHEMBL{}", rather than the traditional "CHEMBL:CHEMBL{}". This is simple enough to remedy in the backplane, but it raises concerns that there may be other curies that have similar syntaxes or quirks.
 
+Also, RTX edges do not have weights.
 
 #### Indigo
 Currently, we cannot incorporate the Indigo reasoner into a query spanning multiple reasoners. This is because Indigo responses lack a knowledge map, which is required for multi-reasoner queries.
