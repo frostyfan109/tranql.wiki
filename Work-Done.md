@@ -20,10 +20,23 @@
 
 # Feature Selection Pipeline
 ## Query Aggregator Tool
+- document query sets, etc
 - [Query sets directory](https://github.com/frostyfan109/tranql-gnn/tree/master/tranql_stellargraph/data/query_sets)
 - [Response sets directory](https://github.com/frostyfan109/tranql-gnn/tree/master/tranql_stellargraph/data/response_sets)
 - [Query set runner](https://github.com/frostyfan109/tranql-gnn/tree/master/tranql_stellargraph/data/data_collector.py)
   * in `/tranql_stellargraph` run `python data/data_collector.py` optional argument `--remake`
+- [Building model with response set](https://github.com/frostyfan109/tranql-gnn/blob/master/tranql_stellargraph/run_response_set.py)
+```
+# in /tranql_stellargraph
+python run_response_set.py --source airway_lung_disease.yaml --model build_complex.py --output my_model
+python
+from tensorflow import keras
+
+my_model = keras.models.load_model("my_model")
+my_model.predict(...)
+```
+  * class that loads original data set and dumped model so that predictions can be made
+  * how to do `model.predict`
 
 # GNNs
 - Spektral/**StellarGraph**
