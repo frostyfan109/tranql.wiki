@@ -111,17 +111,17 @@ For detailed records about the process of testing these approaches to feature ve
 - Accessible using `https://{organization_name}.github.io/tranql/`, where organization_name is the owner of the repository's GitHub username.
 - In order to enable on the master repository, a couple things have to be done in the repository settings:
   1) In settings, scroll down to the GitHub pages section
-  2) Under source->branch, select the master branch
+  2) Under source->branch, select the `master` branch
   3) Under source->directory, select `/docs`
   4) Save
 
 ### Sphinx
 #### Rebuilding
 - In `/sphinx-api-doc`
-- Run `make html`
+- Run `make html`. On Windows, this runs `make.bat` and on Linux this uses the `Makefile`.
 - Builds to `/sphinx-api-doc/build/html`
 - Then can go to `/sphinx-api-doc/build/html/index.html`
 #### Important notes
-- The documentation is not automatically rebuilt upon changes. `make html` or the makefile have to be rerun in order for it to update.
+- The documentation is not automatically rebuilt upon changes. `make html` has to be rerun in order for it to update.
 - If new modules that contain docstrings are added to the `tranql_jupyter` directory, [this](https://github.com/frostyfan109/TranQL-Jupyter/blob/master/sphinx-api-doc/source/tranql_jupyter_manual.rst) file needs to be modified accordingly in order for it to appear in the website.
 - The `make_apidoc.bat` file is obsolete. It shouldn't be used--don't let it confuse you. I initially added it thinking it would be helpful for doing what I said in the previous bullet, but I quickly realized that the task is already so simple that it's just an unnecessary intricacy. 
