@@ -84,12 +84,13 @@ Examples of how to use a particular model to make predictions can be found in:
 
 # GNNs
 - Spektral/**StellarGraph**
-- [Results Spreadsheet](https://docs.google.com/presentation/d/1yFRacmzesClkUtWIppCHO5vrRQW2tDv5oCkeamvE6tI)
-| loss | bin_acc | val_loss | val_bin_acc |
-| 1 | 2 | 3 | 4 |
+- [Data collection spreadsheet tracking the performance of the models](https://docs.google.com/spreadsheets/d/1TEfTNWKZ106gRWlkwSC0Q8XyDYQmsgBXwZbhFXJCxJU/edit?usp=sharing)
+
+    | loss | bin\_acc | val\_loss | val\_bin\_acc |
+    | ---- | -------- | --------- | ------------- |
+    | Measures how bad the model's predictions are, or in other words how far the model's predictions are from their true labels | Calculates how often the model's predictions match their binary labels (real or not) | Same as loss but calculated on validation set | Same as bin_acc but calculated on validation set|
 - [ComplEx Notebook](https://nbviewer.jupyter.org/github/frostyfan109/tranql-gnn/blob/master/tranql_stellargraph/notebooks/ComplEx.ipynb)
 - [GCN Notebook (and ComplEx)](https://nbviewer.jupyter.org/github/frostyfan109/tranql-gnn/blob/master/tranql_stellargraph/notebooks/Validating%20Results.ipynb)
-- Query sets & response sets & spreadsheet
 
 ## Selecting Features for Node Feature Vectors
 This section only concerns the GCN model, since the ComplEx model does not use node features. The process of choosing what to use as node features went
@@ -98,7 +99,7 @@ through a few iterations and there's no definitively correct choice. These were 
 2. Trying to incorporate as many node attributes as possible into the feature vector. This involved keeping everything but a few select attributes such as `reasoner` which were blacklisted. In addition, a lot of testing was done with only keeping attibutes of certain types, such as just `bool`, `int`, and `str`. This approach could theoretically be quite effective, but there's just too many fluff attributes for the model to be very accurate.
 3. Using the ONTO API to encode information about a node and its relatives. This approach was referred to as node neighborhood features, although that term may not be accurate in its traditional sense. This involved using various endpoints of ONTO, such as children, parents, siblings, etc. as a node's feature vector. Additionally, the node's `type` attribute would also be included in the feature vector as it always helps provide context to the model. This approach was the most robust of them all, but it still had its flaws. Namely, some ontologies such as genes don't support things like "parents" because a gene can't have a parent gene. This meant that some nodes in the graph would end up lacking crucial information for the model, which seemed to bottleneck its performance a bit. Regardless, this was still the most performant approach of the bunch.
 
-[This](https://docs.google.com/spreadsheets/d/1TEfTNWKZ106gRWlkwSC0Q8XyDYQmsgBXwZbhFXJCxJU/edit?usp=sharing) is the data collection spreadsheet tracking the performance of the models on many of the tests.
+For detailed records about the process of testing these approaches to feature vectors and the performance of each test, see the "Data collection spreadsheet" linked above.
 
 # Documentation
 - [GitHub Pages](https://frostyfan109.github.io/tranql/)
@@ -106,8 +107,13 @@ through a few iterations and there's no definitively correct choice. These were 
 ## Generation
 ### GitHub Pages
 - Automatically updates after pushing to repo
-- Uses "just the docs" for Jekyll
-- After merging, go to repository settings->GitHub Pages->source. Set branch="master" and directory="/docs"
+- Uses the "Just the Docs" theme for Jekyll, configurable in [`/docs/_config.yml`](https://github.com/frostyfan109/tranql/blob/master/docs/_config.yml)
+- Accessible using `https://{organization_name}.github.io/tranql/`, where organization_name is the owner of the repository's GitHub username.
+- In order to enable on the master repository, a couple things have to be done in the repository settings:
+  1) In settings, scroll down to the GitHub pages section
+  2) Under source->branch, select the master branch
+  3) Under source->directory, select `/docs`
+  4) Save
 
 ### Sphinx
 - In /sphinx-api-doc
