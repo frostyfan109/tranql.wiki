@@ -1,7 +1,4 @@
 # Search
-- Doesn't unhighlight
-- Not full-width
-- Edge predicate
 - Update GitHub pages find tool/help in TranQL website
 
 # Functions
