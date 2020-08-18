@@ -76,7 +76,9 @@ from run_response_set import ModelSerializer
 model, dataset = ModelSerializer.load("my_model")
 ```
 Examples of how to use a particular model to make predictions can be found in:
-- [Various notebooks](https://github.com/frostyfan109/tranql-gnn/tree/master/tranql_stellargraph/notebooks). Sorry to be vague, but most notebooks demonstrate how to do this in at least one place or another. For a good example of how to do this in ComplEx, look at the definition of `validate_complex` and `removed_predicates_2` [here](https://github.com/frostyfan109/tranql-gnn/blob/master/tranql_stellargraph/notebooks/Validating%20Results.ipynb).
+- [Various notebooks](https://github.com/frostyfan109/tranql-gnn/tree/master/tranql_stellargraph/notebooks). Sorry to be vague, but most notebooks demonstrate how to do this in at least one place or another.
+  * For a good example of ComplEx, see the definition of `validate_complex` in [here](https://github.com/frostyfan109/tranql-gnn/blob/master/tranql_stellargraph/notebooks/Validating%20Results.ipynb). Also look at `removed_predicates_2` if confused by its argument.
+  * For an example of the GCN, look at the section "Validating GCN" in the [same notebook](https://github.com/frostyfan109/tranql-gnn/blob/master/tranql_stellargraph/notebooks/Validating%20Results.ipynb).
 - [Source files of models](https://github.com/frostyfan109/tranql-gnn/tree/master/tranql_stellargraph). Again, vague. Inside of most python files that create models (e.g. `build_complex.py`), there is likely a function near the end along the lines of `make_prediction(model, dataset, edges)`.
 
 # GNNs
