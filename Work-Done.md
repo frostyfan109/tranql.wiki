@@ -102,8 +102,8 @@ through a few iterations and there's no definitively correct choice. These were 
 For detailed records about the process of testing these approaches to feature vectors and the performance of each test, see the "Data collection spreadsheet" linked above.
 
 # Documentation
-- [GitHub Pages](https://frostyfan109.github.io/tranql/)
-- [Sphinx](https://github.com/frostyfan109/TranQL-Jupyter/tree/master/sphinx-api-doc)
+- [GitHub Pages](https://frostyfan109.github.io/tranql/) for the TranQL repository.
+- [Sphinx](https://github.com/frostyfan109/TranQL-Jupyter/tree/master/sphinx-api-doc) for the TranQL-Jupyter repository.
 ## Generation
 ### GitHub Pages
 - Automatically updates after pushing to repo
