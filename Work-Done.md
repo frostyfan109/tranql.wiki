@@ -1,5 +1,9 @@
 # Search
-- Update GitHub pages find tool/help in TranQL website
+- Overhauled the old find tool to use [Elasticlunr.js](http://elasticlunr.com/) instead
+- Searches for both nodes and edges, using properties such as name, identifiers, type, and description.
+- These properties could be made more extensive if wanted. It is as simple as adding another line in [here](https://github.com/frostyfan109/tranql/blob/f9c37ebfc7772bd2cdb491843431841df6d661cf/web/src/FindTool2.js#L26)
+- Hovering over a result will highlight it within the graph
+
 
 # Functions
 - [Functions Examples](https://frostyfan109.github.io/tranql/examples.html#functions)
