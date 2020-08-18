@@ -18,7 +18,7 @@
 - Histogram/statistical visualization
 - Pandas
 - Operators
-- [NetComp distance operators + Add to main notebook](https://nbviewer.jupyter.org/github/frostyfan109/TranQL-Jupyter/blob/master/test_notebooks/test_netcomp.ipynb)
+- [NetComp distance operators](https://nbviewer.jupyter.org/github/frostyfan109/TranQL-Jupyter/blob/master/test_notebooks/test_netcomp.ipynb). These are now also included within the main notebook at the end.
 
 # Feature Selection Pipeline
 ## Query Aggregator Tool
@@ -61,7 +61,7 @@ items:
 As discussed, this script takes query set files from `data/query_sets` and queries the TranQL API with them to generate response sets in `data/response_sets`. To run this file, do `python data/data_collector.py` from `/tranql_stellargraph`.
 The script has two optional arguments:
 - `-a`/`--api` specifies the url to the TranQL API. Defaults to `http://localhost:8001`.
-- `-r`/`--remake` specifies whether or not to rebuild query sets that already have response sets in `data/response_sets`. Defaults to `False`.
+- `-r`/`--remake` specifies whether or not to rerun query sets that already have response sets in `data/response_sets`. Defaults to `False`.
 
 ### [Building model with response set](https://github.com/frostyfan109/tranql-gnn/blob/master/tranql_stellargraph/run_response_set.py)
 This script takes a response set and model as input and trains said model using the union of the graphs within the response set. To run it, do `python run_response_set.py --source {file_name} --model {file_name}` from `/tranql_stellargraph`. The script takes 3 arguments:
@@ -77,14 +77,14 @@ from run_response_set import ModelSerializer
 model, dataset = ModelSerializer.load("my_model")
 ```
 Examples of how to use a particular model to make predictions can be found in:
-- [Various notebooks](https://github.com/frostyfan109/tranql-gnn/tree/master/tranql_stellargraph/notebooks). Sorry to be vague, but most notebooks demonstrate how to do this in at least one place or another.
-  * For a good example of ComplEx, see the definition of `validate_complex` in [here](https://github.com/frostyfan109/tranql-gnn/blob/master/tranql_stellargraph/notebooks/Validating%20Results.ipynb). Also look at `removed_predicates_2` if confused by its argument.
+- [Various notebooks](https://github.com/frostyfan109/tranql-gnn/tree/master/tranql_stellargraph/notebooks). Most notebooks demonstrate how to do this in at least one place or another.
+  * For a good example of ComplEx, see the definition of the `validate_complex` function in [this notebook](https://github.com/frostyfan109/tranql-gnn/blob/master/tranql_stellargraph/notebooks/Validating%20Results.ipynb). Also look at `removed_predicates_2` if confused by the function's argument.
   * For an example of the GCN, look at the section "Validating GCN" in the [same notebook](https://github.com/frostyfan109/tranql-gnn/blob/master/tranql_stellargraph/notebooks/Validating%20Results.ipynb).
-- [Source files of models](https://github.com/frostyfan109/tranql-gnn/tree/master/tranql_stellargraph). Again, vague. Inside of most python files that create models (e.g. `build_complex.py`), there is likely a function near the end along the lines of `make_prediction(model, dataset, edges)`.
+- [Source files of models](https://github.com/frostyfan109/tranql-gnn/tree/master/tranql_stellargraph). Inside of `build_complex.py` and `build_gcn.py`, there is a function near the end with the signature `make_prediction(model, dataset, edges)`. These functions are intended to demonstrate the simplest way of using the model to make predictions, so referring to their source could be useful.
 
 # GNNs
 - Spektral/**StellarGraph**
-- [Data collection spreadsheet tracking the performance of the models](https://docs.google.com/spreadsheets/d/1TEfTNWKZ106gRWlkwSC0Q8XyDYQmsgBXwZbhFXJCxJU/edit?usp=sharing)
+- [Data collection spreadsheet tracking the performance of the models](https://docs.google.com/spreadsheets/d/1TEfTNWKZ106gRWlkwSC0Q8XyDYQmsgBXwZbhFXJCxJU/edit?usp=sharing). Note that there are two sheets to choose from at the bottom: ComplEx and GCN.
 
     | loss | bin\_acc | val\_loss | val\_bin\_acc |
     | ---- | -------- | --------- | ------------- |
