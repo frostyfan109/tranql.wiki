@@ -57,23 +57,27 @@ items:
 ```
 
 ### [Query set runner](https://github.com/frostyfan109/tranql-gnn/tree/master/tranql_stellargraph/data/data_collector.py)
-As discussed, this script takes query set files from `data/query_sets` and queries the TranQL API with them to generate response sets in `data/response_sets`. To run this file, do `python data/data_collector.py` from `/tranql_stellargraph`
+As discussed, this script takes query set files from `data/query_sets` and queries the TranQL API with them to generate response sets in `data/response_sets`. To run this file, do `python data/data_collector.py` from `/tranql_stellargraph`.
 The script has two optional arguments:
 - `-a`/`--api` specifies the url to the TranQL API. Defaults to `http://localhost:8001`.
 - `-r`/`--remake` specifies whether or not to rebuild query sets that already have response sets in `data/response_sets`. Defaults to `False`.
 
 ### [Building model with response set](https://github.com/frostyfan109/tranql-gnn/blob/master/tranql_stellargraph/run_response_set.py)
+This script takes a response set and model as input and trains said model using the union of the graphs within the response set. To run it, do `python run_response_set.py --source {file_name} --model {file_name}` from `/tranql_stellargraph`. The script takes 3 arguments:
+- `-s`/`--source` specifies the file path to the response set (relative to `data/response_sets/`).
+- `-m`/`--model` specifies the file path to the python module which builds the GNN model.
+- `-o`/`--output` specifies the file path to save the trained Keras model and data set (a model cannot be used without its data set). This argument is optional.
+
+In order to ease the process of loading both the model and the data set at once, the class `ModelSerializer` in `run_response_set.py` is available. This class can be used in the following manner to load a response set model:
 ```
-# in /tranql_stellargraph
 python run_response_set.py --source airway_lung_disease.yaml --model build_complex.py --output my_model
 python
-from tensorflow import keras
-
-my_model = keras.models.load_model("my_model")
-my_model.predict(...)
+from run_response_set import ModelSerializer
+model, dataset = ModelSerializer.load("my_model")
 ```
-  * class that loads original data set and dumped model so that predictions can be made
-  * how to do `model.predict`
+Examples of how to use a particular model to make predictions can be found in:
+- [Various notebooks](https://github.com/frostyfan109/tranql-gnn/tree/master/tranql_stellargraph/notebooks). Sorry to be vague, but most notebooks demonstrate how to do this in at least one place or another. For a good example of how to do this in ComplEx, look at the definition of `validate_complex` and `removed_predicates_2` [here](https://github.com/frostyfan109/tranql-gnn/blob/master/tranql_stellargraph/notebooks/Validating%20Results.ipynb).
+- [Source files of models](https://github.com/frostyfan109/tranql-gnn/tree/master/tranql_stellargraph). Again, vague. Inside of most python files that create models (e.g. `build_complex.py`), there is likely a function near the end along the lines of `make_prediction(model, dataset, edges)`.
 
 # GNNs
 - Spektral/**StellarGraph**
