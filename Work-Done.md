@@ -116,7 +116,12 @@ For detailed records about the process of testing these approaches to feature ve
   4) Save
 
 ### Sphinx
-- In /sphinx-api-doc
+#### Rebuilding
+- In `/sphinx-api-doc`
 - Run `make html`
 - Builds to `/sphinx-api-doc/build/html`
 - Then can go to `/sphinx-api-doc/build/html/index.html`
+#### Important notes
+- The documentation is not automatically rebuilt upon changes. `make html` or the makefile have to be rerun in order for it to update.
+- If new modules that contain docstrings are added to the `tranql_jupyter` directory, [this](https://github.com/frostyfan109/TranQL-Jupyter/blob/master/sphinx-api-doc/source/tranql_jupyter_manual.rst) file needs to be modified accordingly in order for it to appear in the website.
+- The `make_apidoc.bat` file is obsolete. It shouldn't be used--don't let it confuse you. I initially added it thinking it would be helpful for doing what I said in the previous bullet, but I quickly realized that the task is already so simple that it's just an unnecessary intricacy. 
